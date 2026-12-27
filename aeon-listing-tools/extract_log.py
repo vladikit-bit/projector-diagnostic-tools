@@ -6,12 +6,12 @@ src, prefix = sys.argv[1], sys.argv[2]
 secs = {}
 cur = None
 for line in open(src, encoding='utf-8', errors='replace'):
-    m = re.match(r'^.*?SND33_DumpAll\.java> ### SND33_DumpAll (\S+) ', line)
+    m = re.match(r'^.*?(?:SND|DEC)33_DumpAll\.java> ### (?:SND|DEC)33_DumpAll (\S+) ', line)
     if m:
         cur = m.group(1)
         secs[cur] = []
         continue
-    m = re.match(r'^.*?SND33_DumpAll\.java> (.*)$', line.rstrip('\r\n'))
+    m = re.match(r'^.*?(?:SND|DEC)33_DumpAll\.java> (.*)$', line.rstrip('\r\n'))
     if m and cur:
         t = m.group(1).rstrip()
         if t.endswith(' (GhidraScript)'):
